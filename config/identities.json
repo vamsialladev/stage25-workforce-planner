@@ -1,0 +1,59 @@
+{
+  "note": "Simulated personas for a local demo. This is not authentication and nobody here is real.",
+  "identities": [
+    {
+      "user_id": "u-analyst-1",
+      "name": "Analyst A",
+      "role": "analyst",
+      "tenant": "t-fins"
+    },
+    {
+      "user_id": "u-etec-director",
+      "name": "Director of AI Engineering",
+      "role": "director",
+      "tenant": "t-etec"
+    },
+    {
+      "user_id": "u-etec-cfo",
+      "name": "CFO",
+      "role": "cfo",
+      "tenant": "t-etec"
+    },
+    {
+      "user_id": "u-etec-cto",
+      "name": "CTO",
+      "role": "cto",
+      "tenant": "t-etec"
+    },
+    {
+      "user_id": "u-etec-cto-2",
+      "name": "Acting CTO",
+      "role": "cto",
+      "tenant": "t-etec"
+    },
+    {
+      "user_id": "u-etec-hr",
+      "name": "HR partner",
+      "role": "hr",
+      "tenant": "t-etec"
+    },
+    {
+      "user_id": "u-etec-ops",
+      "name": "Engineering operations lead",
+      "role": "operations",
+      "tenant": "t-etec"
+    },
+    {
+      "user_id": "u-etec-integration",
+      "name": "Integration lead",
+      "role": "integration",
+      "tenant": "t-etec"
+    },
+    {
+      "user_id": "u-etec-engineer",
+      "name": "Engineer",
+      "role": "engineer",
+      "tenant": "t-etec"
+    }
+  ]
+}

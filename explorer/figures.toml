@@ -1,0 +1,136 @@
+# Every headline figure in the Results Explorer, with the saved file and field it is read from.
+# `expect` is the published value. The app shows the stored one, and a test fails if they differ.
+# Fictional company, synthetic data. No AI model is called.
+
+[[figure]]
+id = "seats-that-fit"
+group = "decision"
+label = "Seats that fit the ceiling"
+file = "reports/stage-25/budget.json"
+fields = ["plans.fund.most_seats"]
+expect = "39"
+note = "A limit, not a target."
+
+[[figure]]
+id = "seats-needed"
+group = "decision"
+label = "Seats the listed work needs"
+file = "reports/stage-25/sensitivity.json"
+fields = ["objectives.0.fewest_seats"]
+expect = "20"
+result = "HOLD"
+note = "It rests on eight made-up objectives. So each later hiring wave waits for named work."
+
+[[figure]]
+id = "forty-over"
+group = "decision"
+label = "40 seats against the full-year ceiling"
+file = "reports/stage-25/budget.json"
+fields = ["plans.forty.full_year.left_minor"]
+fmt = "usd"
+expect = "-$60,000"
+result = "FAIL"
+note = "$9,560,000 in a full year and $6,852,500 this year, against $9,500,000."
+
+[[figure]]
+id = "freeze-left"
+group = "decision"
+label = "Freeze at 12: left under the full-year ceiling"
+file = "reports/stage-25/budget.json"
+fields = ["plans.freeze.full_year.left_minor"]
+fmt = "usd"
+expect = "$5,372,000"
+result = "PASS"
+note = "A freeze costs $4,128,000, in a full year and this year, against $9,500,000. Four objectives move. The three critical tests do not."
+
+[[figure]]
+id = "full-year"
+group = "cost"
+label = "39 seats, full year"
+file = "reports/stage-25/budget.json"
+fields = ["plans.fund.full_year.total_minor", "plans.fund.ceiling_minor"]
+fmt = "usd"
+show = "{} of {}"
+expect = "$9,366,000 of $9,500,000"
+result = "PASS"
+
+[[figure]]
+id = "this-year"
+group = "cost"
+label = "39 seats, this year"
+file = "reports/stage-25/budget.json"
+fields = ["plans.fund.this_year.total_minor"]
+fmt = "usd"
+expect = "$6,801,000"
+note = "Part-year hires. Never added to the full-year cost, and not room for one more seat. The full-year ceiling is $9,500,000."
+
+[[figure]]
+id = "freeze-cost"
+group = "cost"
+label = "Freeze at 12, full year and this year"
+file = "reports/stage-25/budget.json"
+fields = ["plans.freeze.full_year.total_minor", "plans.freeze.this_year.total_minor"]
+fmt = "usd"
+show = "{} and {}"
+expect = "$4,128,000 and $4,128,000"
+
+[[figure]]
+id = "seat-forty"
+group = "cost"
+label = "Cases where the 40th seat changed an objective"
+file = "reports/stage-25/sensitivity.json"
+fields = ["rows_where_seat_40_changes_an_objective", "rows"]
+show = "{} of {}"
+expect = "0 of 12"
+note = "This follows from the made-up objectives. It is not a general rule."
+
+[[figure]]
+id = "qa-help"
+group = "freeze"
+label = "QA help to agree in advance, for the loyalty parity tests"
+file = "reports/stage-25/quarterly_plan.json"
+fields = ["plans.freeze.standby.OBJ-03.qa"]
+show = "{} weeks"
+expect = "2.4 weeks"
+result = "HOLD"
+note = "Needed if work takes 20% longer in a freeze. That 20% margin is unverified (assumption). The price of help is not known."
+
+[[figure]]
+id = "two-leave"
+group = "freeze"
+label = "Two senior seats leave in a freeze: backend help needed now"
+file = "reports/stage-25/quarterly_plan.json"
+fields = ["plans.two_leave_in_a_freeze.cover_needed.OBJ-03.backend"]
+show = "{} weeks"
+expect = "2 weeks"
+note = "The critical test keeps its date, with help."
+
+[[figure]]
+id = "acquired-full"
+group = "acquisition"
+label = "60 acquired engineers, full year"
+file = "reports/stage-25/acquisition.json"
+fields = ["cost.full_year_minor"]
+fmt = "usd"
+expect = "$11,640,000"
+note = "It needs a budget line of its own."
+
+[[figure]]
+id = "acquired-this-year"
+group = "acquisition"
+label = "60 acquired engineers, this year"
+file = "reports/stage-25/acquisition.json"
+fields = ["cost.this_year_minor"]
+fmt = "usd"
+expect = "$5,940,000"
+
+[[figure]]
+id = "integration"
+group = "acquisition"
+label = "Joining the teams, one time: low, middle and high"
+file = "reports/stage-25/acquisition.json"
+fields = ["integration.low.total_minor", "integration.mid.total_minor", "integration.high.total_minor"]
+fmt = "usd"
+show = "{}, {} or {}"
+expect = "$414,000, $1,167,000 or $2,334,000"
+note = "Assumed ranges. Nobody has asked for quotes."
