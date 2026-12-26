@@ -10,7 +10,7 @@ Meridian Global Group is fictional. Its people, prices, dates and objectives are
 
 **Demo video:** [watch it on the case study page](https://vamsialla.com/projects/organization-workforce.html#demo) (AI-narrated, 2:56, with captions and a transcript). To click through the steps yourself, use the [offline walkthrough](docs/stages/25/WALKTHROUGH.md).
 
-**Live app:** not hosted. The planner is a local demo, and two commands start it, with nothing to install. See [Run locally](#run-locally). The read-only Results Explorer is in [`explorer/`](explorer/).
+**Live app:** not hosted. The planner is a local demo, and two commands start it, with nothing to install. See [Run locally](#run-locally). The read-only [Results Explorer is live](https://stage25-workforce-planner-explorer.streamlit.app/) (free hosting: may take about 30 seconds to wake). Its code is in [`explorer/`](explorer/).
 
 **Case study:** [vamsialla.com/projects/organization-workforce.html](https://vamsialla.com/projects/organization-workforce.html)
 
